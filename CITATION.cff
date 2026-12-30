@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it as below.
+title: varycheck
+abstract: "Check that a tower service names in Vary the request headers that change its response, so that no cache gives one user's response to another"
+type: software
+authors:
+  - given-names: Fernando
+    family-names: Dilland
+    website: https://fernandodilland.com
+repository-code: https://github.com/fernandodilland/varycheck
+license: MIT
+version: 1.0.0
+date-released: "2026-12-30"

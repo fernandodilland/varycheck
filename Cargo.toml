@@ -1,0 +1,42 @@
+[package]
+name = "varycheck"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Check that a tower service names in Vary the request headers that change its response, so that no cache gives one user's response to another"
+authors = ["Fernando Dilland"]
+license = "MIT"
+repository = "https://github.com/fernandodilland/varycheck"
+documentation = "https://docs.rs/varycheck"
+readme = "README.md"
+keywords = ["vary", "http", "cache", "testing", "tower"]
+categories = ["development-tools::testing", "web-programming::http-server"]
+exclude = [".github/", "docs/"]
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[dependencies]
+bytes = "1"
+http = "1"
+http-body = "1"
+httpdate = "1"
+tower-service = "0.3"
+
+[dev-dependencies]
+axum = { version = "0.8", default-features = false }
+http-body-util = "0.1"
+http-cache-semantics = { version = "2.1", default-features = false }
+proptest = "1"
+tokio = { version = "1", features = ["macros", "rt"] }
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.7", features = ["compression-gzip", "cors", "fs"] }
+tower-http-06 = { package = "tower-http", version = "0.6.11", features = ["fs"] }
+
+[lints.rust]
+missing_docs = "warn"
+unsafe_code = "forbid"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
